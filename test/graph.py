@@ -20,8 +20,33 @@ class ManualGrapher():
 
     DATA: list[tuple[float, float]] = [
         # time, depth
-        (0, 10),
-        (10, 20)
+        (0, 0),
+        (5, -35),
+        (10, -84),
+        (15, -157),
+        (20, -221),
+        (25, -260),
+        (30, -282),
+        (35, -260),
+        (40, -202),
+        (45, -137),
+        (50, -58),
+        (55, -31),
+        (60, -61),
+        (65, -94),
+        (70, -147),
+        (75, -219),
+        (80, -248),
+        (85, -268),
+        (90, -281),
+        (95, -253),
+        (100, -178),
+        (105, -104),
+        (110, -75),
+        (115, -53),
+        (120, -52),
+        (125, -51),
+        (130, -50)
     ]
     
     def __init__(self) -> None:
@@ -33,7 +58,7 @@ class ManualGrapher():
         self.container = UiContainer()
         self.line_graph = UiLineGraph(
             pygame.Vector2(80, 80),
-            lambda: ManualGrapher.DATA
+            lambda: ManualGrapher.flip(ManualGrapher.DATA)
         )
         self.line_graph.x_label = "Time (s)"
         self.line_graph.y_label = "Depth (m)"
@@ -42,6 +67,15 @@ class ManualGrapher():
         self.line_graph.axis_line_length = 600
 
         self.container.add(self.line_graph)
+
+    @staticmethod
+    def flip(data: list[tuple[float, float]]) -> list[tuple[float, float]]:
+        d = []
+        for i in data:
+            d.append((i[0], -i[1]))
+        return d
+            
+
 
 
     def run(self):
